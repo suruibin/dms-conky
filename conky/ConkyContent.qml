@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "."
 import "../common"
 
@@ -516,7 +517,7 @@ Item {
                                 var p = content._ap
                                 if (p) p.previous()
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "skip_previous"
                                 size: 20
@@ -532,7 +533,7 @@ Item {
                                 var p = content._ap
                                 if (p) { contentItem.userPaused = true; p.togglePlaying() }
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "pause"
                                 size: 22
@@ -548,7 +549,7 @@ Item {
                                 var p = content._ap
                                 if (p) p.next()
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "skip_next"
                                 size: 20

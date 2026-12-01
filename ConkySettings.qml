@@ -5,6 +5,7 @@ import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
 import Quickshell.Io
+import qs.DCommon.Widgets
 import "ColorSchemes.js" as ColorSchemes
 
 PluginSettings {
@@ -312,37 +313,37 @@ PluginSettings {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
 
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trClock
                     checked: root.loadValue("showClock", true)
                     onToggled: c => root.saveAndPersist("showClock", c)
                 }
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trWeather
                     checked: root.loadValue("showWeather", true)
                     onToggled: c => root.saveAndPersist("showWeather", c)
                 }
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trNetwork
                     checked: root.loadValue("showNetwork", true)
                     onToggled: c => root.saveAndPersist("showNetwork", c)
                 }
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trMusic
                     checked: root.loadValue("showMusic", true)
                     onToggled: c => root.saveAndPersist("showMusic", c)
                 }
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trStorage
                     checked: root.loadValue("showStorage", true)
                     onToggled: c => root.saveAndPersist("showStorage", c)
                 }
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trRotatingAlbum
                     checked: root.loadValue("showRotatingAlbum", true)
@@ -956,7 +957,7 @@ PluginSettings {
                 Item { width: 1; height: 8 }
 
                 // ── Auto color cycle ──
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trAutoCycle
                     checked: root.loadValue("autoCycleColors", false)
@@ -1135,7 +1136,7 @@ PluginSettings {
                 anchors.centerIn: parent
                 spacing: Theme.spacingS
 
-                DankToggle {
+                DToggle {
                     width: parent.width
                     text: root._trEnable
                     checked: root.loadValue("showLauncherParticles", true)
@@ -1254,7 +1255,7 @@ PluginSettings {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 24; elide: Text.ElideRight
                     }
-                    DankIcon {
+                    DIcon {
                         name: langBtn.langListOpen ? "expand_less" : "expand_more"
                         size: 16; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter
                     }
@@ -1364,7 +1365,7 @@ PluginSettings {
                     }
                 }
 
-                DankButton {
+                DButton {
                     id: githubBtn
                     anchors.verticalCenter: parent.verticalCenter
                     text: root._trGitHub
