@@ -8,6 +8,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "../common"
 
 Item {
@@ -219,7 +220,7 @@ Item {
             radius: Math.round(Theme.cornerRadius / 2)
             color: btn.containsMouse ? Theme.withAlpha(host.fgColor, 0.08) : Theme.withAlpha(host.fgColor, 0.03)
             border.color: Theme.withAlpha(Theme.outline, 0.15); border.width: 1
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: btn.iconName; size: 14; color: host.fgColor
                 opacity: btn.containsMouse ? 1.0 : 0.7
@@ -234,7 +235,7 @@ Item {
         property real leftMargin: 0
         anchors { left: parent.left; leftMargin: leftMargin; verticalCenter: parent.verticalCenter }
         visible: host.appSearchQuery === ""
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "drag_indicator"; size: 14; color: host.fgColor
             opacity: gripMA.containsMouse || gripMA.drag.active ? 0.6 : 0.1
@@ -457,7 +458,7 @@ Item {
                     border.color: searchField.activeFocus ? Theme.primary : Theme.withAlpha(Theme.outline, 0.1)
                     border.width: 1
 
-                    DankIcon {
+                    DIcon {
                         id: headerOffSearchIcon
                         name: "search"; size: 14; color: host.fgColor; opacity: 0.4
                         anchors.left: parent.left; anchors.leftMargin: 10; anchors.verticalCenter: parent.verticalCenter
@@ -505,7 +506,7 @@ Item {
                         opacity: host.appShowHeader ? 0.0 : (addAppBtn.hovered ? 0.9 : 0.4)
                         Behavior on opacity { NumberAnimation { duration: 200 } }
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "add"; size: 14
                             color: addAppBtn.hovered ? Theme.primary : host.fgColor
@@ -536,7 +537,7 @@ Item {
                         opacity: host.appShowHeader ? 1.0 : (settingsBtn.hovered ? 0.8 : 0.0)
                         Behavior on opacity { NumberAnimation { duration: 200 } }
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "settings"; size: 14; color: host.fgColor
                             opacity: settingsBtn.hovered ? 1.0 : 0.7
@@ -586,7 +587,7 @@ Item {
                             onClicked: { searchContainer.expanded = true; searchField.forceActiveFocus() }
                         }
 
-                        DankIcon {
+                        DIcon {
                             id: searchIcon
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
@@ -625,7 +626,7 @@ Item {
                                 clearSearch()
                                 searchField.focus = false
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "close"; size: 10; color: host.fgColor
                                 opacity: clearBtn.containsMouse ? 0.9 : 0.5
@@ -769,7 +770,7 @@ Item {
                                 visible: appName === "__add__"
                                 scale: appCard.containsMouse ? 1.15 : 1.0
                                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
-                                DankIcon { anchors.centerIn: parent; name: "add"; size: host.iconSize * 0.45; color: host.accentColor }
+                                DIcon { anchors.centerIn: parent; name: "add"; size: host.iconSize * 0.45; color: host.accentColor }
                             }
                             AppIcon {
                                 id: gridAppIcon
@@ -805,7 +806,7 @@ Item {
                                         host._deleteRevealedApp = ""
                                     }
                                 }
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: "delete"; size: 14; color: "#ffffff"
                                 }
@@ -1399,13 +1400,13 @@ color: host.fgColor
                     Item {
                         width: parent.width
                         height: 20
-                        DankIcon { name: "folder_open"; size: 14; color: Theme.primary; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "folder_open"; size: 14; color: Theme.primary; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter }
                         StyledText { text: content._tr("Select Folder"); font.pixelSize: Theme.fontSizeSmall; font.bold: true; color: host.fgColor; anchors.centerIn: parent }
                         Rectangle {
                             width: 20; height: 20; radius: 10
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             color: dirBrowserCloseArea.containsMouse ? Theme.withAlpha(Theme.error, 0.2) : Theme.withAlpha(host.fgColor, 0.06)
-                            DankIcon { anchors.centerIn: parent; name: "close"; size: 12; color: host.fgColor }
+                            DIcon { anchors.centerIn: parent; name: "close"; size: 12; color: host.fgColor }
                             MouseArea { id: dirBrowserCloseArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: addAppDialog.closeDirBrowser() }
                         }
                     }
@@ -1423,7 +1424,7 @@ color: host.fgColor
                             width: 24; height: 24; radius: 12
                             anchors.left: parent.left; anchors.leftMargin: 3; anchors.verticalCenter: parent.verticalCenter
                             color: dirUpArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
-                            DankIcon { anchors.centerIn: parent; name: "arrow_upward"; size: 13; color: host.fgColor }
+                            DIcon { anchors.centerIn: parent; name: "arrow_upward"; size: 13; color: host.fgColor }
                             MouseArea { id: dirUpArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: { if (addAppDialog.dirBrowserDir !== "" && addAppDialog.dirBrowserDir !== "/") addAppDialog.browseTo(addAppDialog.parentDir(addAppDialog.dirBrowserDir)) } }
                         }
@@ -1432,7 +1433,7 @@ color: host.fgColor
                             width: 24; height: 24; radius: 12
                             anchors.left: dirUpBtn.right; anchors.leftMargin: 2; anchors.verticalCenter: parent.verticalCenter
                             color: dirHomeArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
-                            DankIcon { anchors.centerIn: parent; name: "home"; size: 13; color: host.fgColor }
+                            DIcon { anchors.centerIn: parent; name: "home"; size: 13; color: host.fgColor }
                             MouseArea { id: dirHomeArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: addAppDialog.browseTo(Quickshell.env("HOME") || "/") }
                         }
@@ -1478,7 +1479,7 @@ color: host.fgColor
                                     anchors.fill: parent; anchors.leftMargin: Theme.spacingS
                                     spacing: Theme.spacingS
                                     Item { width: 15; height: 15; anchors.verticalCenter: parent.verticalCenter
-                                        DankIcon { anchors.fill: parent; name: "folder"; size: 15; color: Theme.primary } }
+                                        DIcon { anchors.fill: parent; name: "folder"; size: 15; color: Theme.primary } }
                                     StyledText { text: modelData.name; font.pixelSize: Theme.fontSizeSmall; color: host.fgColor; elide: Text.ElideRight; width: parent.width - 15 - Theme.spacingS * 2 - 8; anchors.verticalCenter: parent.verticalCenter }
                                 }
                                 MouseArea {
@@ -1596,7 +1597,7 @@ color: host.fgColor
                             width: 28; height: 28
                             anchors.right: parent.right; anchors.rightMargin: -2; anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "close"; size: 16; color: host.fgColor
                                 opacity: closeBtn.containsMouse ? 1.0 : 0.6
@@ -1668,7 +1669,7 @@ color: host.fgColor
                         width: parent.width; height: 32; radius: Math.round(Theme.cornerRadius / 2)
                         color: Theme.withAlpha(host.fgColor, 0.04)
                         border.color: systemSearchField.activeFocus ? Theme.primary : Theme.withAlpha(Theme.outline, 0.1); border.width: 1
-                        DankIcon { id: sysSearchIcon; name: "search"; size: 14; color: host.fgColor; opacity: 0.5; anchors.left: parent.left; anchors.leftMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { id: sysSearchIcon; name: "search"; size: 14; color: host.fgColor; opacity: 0.5; anchors.left: parent.left; anchors.leftMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter }
                         TextInput {
                             id: systemSearchField
                             anchors.left: sysSearchIcon.right; anchors.leftMargin: Theme.spacingXS
@@ -1713,7 +1714,7 @@ color: host.fgColor
                                     anchors.right: parent.right; anchors.rightMargin: Theme.spacingS + 8; anchors.verticalCenter: parent.verticalCenter
                                     color: parent.isAdded ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
                                     border.color: parent.isAdded ? Theme.primary : Theme.withAlpha(Theme.outline, 0.3); border.width: 1
-                                    DankIcon { anchors.centerIn: parent; name: parent.parent.isAdded ? "done" : "add"; size: 12; color: parent.parent.isAdded ? Theme.primary : host.fgColor }
+                                    DIcon { anchors.centerIn: parent; name: parent.parent.isAdded ? "done" : "add"; size: 12; color: parent.parent.isAdded ? Theme.primary : host.fgColor }
                                 }
                                 MouseArea {
                                     id: listMouseArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -1756,7 +1757,7 @@ color: host.fgColor
                         width: parent.width; height: 32; radius: Math.round(Theme.cornerRadius / 2)
                         color: Theme.withAlpha(host.fgColor, 0.04)
                         border.color: appImagePathField.activeFocus ? Theme.primary : Theme.withAlpha(Theme.outline, 0.1); border.width: 1
-                        DankIcon { id: appImagePathIcon; name: "folder"; size: 14; color: host.fgColor; opacity: 0.5; anchors.left: parent.left; anchors.leftMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { id: appImagePathIcon; name: "folder"; size: 14; color: host.fgColor; opacity: 0.5; anchors.left: parent.left; anchors.leftMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter }
                         MouseArea {
                             id: appImageBrowseArea
                             width: 28; height: parent.height
@@ -1777,7 +1778,7 @@ color: host.fgColor
                             id: appImageRefreshBtn
                             width: 22; height: 22
                             anchors.right: parent.right; anchors.rightMargin: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter
-                            DankIcon { anchors.centerIn: parent; name: "refresh"; size: 13; color: host.fgColor; opacity: appImageRefreshArea.containsMouse ? 1.0 : 0.6 }
+                            DIcon { anchors.centerIn: parent; name: "refresh"; size: 13; color: host.fgColor; opacity: appImageRefreshArea.containsMouse ? 1.0 : 0.6 }
                             MouseArea {
                                 id: appImageRefreshArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                 onClicked: addAppDialog.scanAppImages()
@@ -1817,7 +1818,7 @@ color: host.fgColor
                                     anchors.right: parent.right; anchors.rightMargin: Theme.spacingS + 8; anchors.verticalCenter: parent.verticalCenter
                                     color: parent.isAdded ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
                                     border.color: parent.isAdded ? Theme.primary : Theme.withAlpha(Theme.outline, 0.3); border.width: 1
-                                    DankIcon { anchors.centerIn: parent; name: parent.parent.isAdded ? "done" : "add"; size: 12; color: parent.parent.isAdded ? Theme.primary : host.fgColor }
+                                    DIcon { anchors.centerIn: parent; name: parent.parent.isAdded ? "done" : "add"; size: 12; color: parent.parent.isAdded ? Theme.primary : host.fgColor }
                                 }
                                 MouseArea {
                                     id: appImgListMouseArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -1911,7 +1912,7 @@ color: host.fgColor
                                     spacing: 4
 
                                     // Drag grip handle
-                                    DankIcon {
+                                    DIcon {
                                         id: gripIcon
                                         name: "drag_indicator"
                                         size: 18; color: host.fgColor
@@ -1960,7 +1961,7 @@ color: host.fgColor
                                         hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         anchors.verticalCenter: parent.verticalCenter
                                         onClicked: { host.removeApp(modelData.name); toastRect.msg = "✖ " + modelData.name; toastTimer.restart() }
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "delete"; size: 14
                                             color: delBtn.containsMouse ? Theme.error : host.fgColor
@@ -2013,7 +2014,7 @@ color: host.fgColor
                         id: progressRow
                         anchors.centerIn: parent
                         spacing: 6
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "refresh"; size: 12; color: Theme.primary }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "refresh"; size: 12; color: Theme.primary }
                         StyledText {
                             anchors.verticalCenter: parent.verticalCenter
                             text: content._tr("Extracting icons") + " " + addAppDialog._iconExtractDone + "/" + addAppDialog._iconExtractTotal
@@ -2100,7 +2101,7 @@ color: host.fgColor
                         Item {
                             width: 18; height: 18
                             anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "widgets"; size: 13; color: host.fgColor
                                 opacity: dmsWidgetsBtn.containsMouse ? 1.0 : 0.6
@@ -2123,7 +2124,7 @@ color: host.fgColor
                         Item {
                             width: 22; height: 22
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "close"; size: 16; color: host.fgColor
                                 opacity: closeSettingsBtn.containsMouse ? 1.0 : 0.5
@@ -2358,7 +2359,7 @@ color: host.fgColor
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: parent.width - 24; elide: Text.ElideRight
                                 }
-                                DankIcon {
+                                DIcon {
                                     name: langSelector._langListOpen ? "expand_less" : "expand_more"
                                     size: 16; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter
                                 }

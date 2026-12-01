@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -101,7 +102,7 @@ Item {
         loops: Animation.Infinite
     }
 
-    DankCircularImage {
+    DCircularImage {
         anchors.centerIn: parent; z: 1
         width: 48; height: 48
         imageSource: {

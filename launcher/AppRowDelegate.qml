@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -97,7 +98,7 @@ Item {
                         root.widget._deleteRevealedApp = ""
                     }
                 }
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: "delete"; size: 14; color: "#ffffff"
                 }

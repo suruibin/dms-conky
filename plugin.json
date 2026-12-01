@@ -3,6 +3,7 @@
     "name": "DMS Conky",
     "description": "Classic Conky-style system monitor for dms",
     "version": "1.0.7",
+    "requires_dms": ">=2.0.0",
     "author": "Suruibin",
     "type": "desktop",
     "capabilities": ["desktop-widget"],
