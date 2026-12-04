@@ -666,6 +666,7 @@ Item {
                     width: appsGrid.cellWidth; height: appsGrid.cellHeight
 
                     property int _dragIdx: -1
+                    property int _addIconSize: Math.round(host.iconSize * 0.45)
 
                     Drag.active: appCard.drag.active
                     Drag.source: gridDelegateItem
@@ -769,7 +770,7 @@ Item {
                                 visible: appName === "__add__"
                                 scale: appCard.containsMouse ? 1.15 : 1.0
                                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
-                                DankIcon { anchors.centerIn: parent; name: "add"; size: host.iconSize * 0.45; color: host.accentColor }
+                                DankIcon { anchors.centerIn: parent; name: "add"; size: gridDelegateItem._addIconSize; color: host.accentColor }
                             }
                             AppIcon {
                                 id: gridAppIcon

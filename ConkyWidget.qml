@@ -469,6 +469,7 @@ DesktopPluginComponent {
     }
 
     property string cpuModel: ""
+    property var _cpuProc: null
     property string gpuModel: ""
     property color cpuInfoColor: "#f0f0f0"
     property color gpuInfoColor: "#f0f0f0"
