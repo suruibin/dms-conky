@@ -54,7 +54,7 @@ glob 查路径（0 输出） > grep 限目录搜内容 > read offset 按需读 >
 | `ConkyContent.qml` | 监控：时钟/天气/网络/仪表/存储/音乐 |
 | `AppLauncherContent.qml` | 启动器：Grid/List/Compact 三视图 + 管理/设置/拖拽 |
 | `AppRowDelegate.qml` | List/Compact 共用行（图标+名称，点击动画） |
-| `AppIcon.qml` | 图标 + 错误回退 |
+| `ConkyAppIcon.qml` | 图标 + 错误回退 |
 | `RingGauge.qml` | Canvas 环形进度（CPU/内存/电池/温度） |
 | `NetworkGraph.qml` | Canvas 面积图（网络上下行） |
 | `ConkySettings.qml` | 设置面板 |

@@ -772,7 +772,7 @@ Item {
                                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutQuad } }
                                 DankIcon { anchors.centerIn: parent; name: "add"; size: gridDelegateItem._addIconSize; color: host.accentColor }
                             }
-                            AppIcon {
+                            ConkyAppIcon {
                                 id: gridAppIcon
                                 iconSize: host.appIconSize
                                 iconSource: appIcon
@@ -1701,7 +1701,7 @@ color: host.fgColor
                                 Row {
                                     anchors.fill: parent; anchors.leftMargin: Theme.spacingS; anchors.rightMargin: Theme.spacingS
                                     spacing: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter
-                                    AppIcon {
+                                    ConkyAppIcon {
                                         width: 24; height: 24; iconSize: 24
                                         iconSource: modelData.icon
                                         fallbackColor: host.fgColor
@@ -1805,7 +1805,7 @@ color: host.fgColor
                                 Row {
                                     anchors.fill: parent; anchors.leftMargin: Theme.spacingS; anchors.rightMargin: Theme.spacingS
                                     spacing: Theme.spacingS; anchors.verticalCenter: parent.verticalCenter
-                                    AppIcon {
+                                    ConkyAppIcon {
                                         width: 24; height: 24; iconSize: 24
                                         iconSource: modelData.icon
                                         fallbackColor: host.fgColor
@@ -1939,7 +1939,7 @@ color: host.fgColor
                                     }
 
                                     // App icon
-                                    AppIcon {
+                                    ConkyAppIcon {
                                         width: 24; height: 24; iconSize: 24
                                         iconSource: modelData.icon
                                         fallbackColor: host.fgColor

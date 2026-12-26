@@ -55,7 +55,7 @@ Item {
                 spacing: Theme.spacingS
                 anchors.verticalCenter: parent.verticalCenter
 
-                AppIcon {
+                ConkyAppIcon {
                     id: rowAppIcon
                     width: Math.round(root.iconFactor * (root.widget.appSize / 88.0))
                     height: width
